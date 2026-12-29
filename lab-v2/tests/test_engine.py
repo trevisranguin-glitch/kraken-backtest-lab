@@ -1,5 +1,8 @@
 import unittest
-from lab-v2.engine import Candle, Costs, simulate, validate_candles
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from engine import Candle, Costs, simulate, validate_candles
 
 
 def bars():
