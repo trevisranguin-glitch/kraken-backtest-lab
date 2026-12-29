@@ -32,7 +32,7 @@ class EngineTests(unittest.TestCase):
         seen = []
         def signal(history, index):
             seen.append((index, len(history)))
-            return index == 1
+            return index >= 1
         result = simulate(bars(), signal, Costs(0, 0), initial_cash=1000)
         self.assertEqual(seen, [(0, 1), (1, 2), (2, 3)])
         self.assertEqual(result["executionEnabled"], False)
