@@ -127,6 +127,7 @@ def simulate(
         ledger.append({"side": "FORCED_LIQUIDATION", "timestamp": candles[end].timestamp,
                        "fill_price": fill, "fee_bps": costs.fee_bps_per_side})
         units = 0.0
+        equity.append({"timestamp": candles[end].timestamp, "equity": cash})
 
     peak = initial_cash
     max_drawdown = 0.0
