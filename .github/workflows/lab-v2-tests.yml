@@ -1,0 +1,24 @@
+name: KRAKEN clean-room lab v2
+on:
+  pull_request:
+    paths:
+      - 'lab-v2/**'
+      - '.github/workflows/lab-v2-tests.yml'
+  push:
+    branches:
+      - 'research/clean-room-v2'
+    paths:
+      - 'lab-v2/**'
+      - '.github/workflows/lab-v2-tests.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile lab-v2/engine.py
+      - run: python -m unittest discover -s lab-v2/tests -v
